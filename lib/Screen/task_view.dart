@@ -470,7 +470,7 @@ class TaskviewState extends State<Taskview> with WidgetsBindingObserver {
                                       tasks.removeWhere((task) => task.taskId == removetask.taskId); // Remove that task in the tasks list
                                       filter(filterwork, searchword, categorycheck); // Call the filter function so we can update the UI
                                       try {
-                                        await _functions.deleteTask(taskId); // Delete the task from the database
+                                        await _functions.deleteTask(removetask); // Delete the task from the database
 
                                       } catch (e) {
                                         if (!mounted) return;
