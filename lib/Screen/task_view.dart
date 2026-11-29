@@ -316,7 +316,7 @@ class TaskviewState extends State<Taskview> with WidgetsBindingObserver {
                       }
                       if(index > pendingtasks.length) 
                       {
-                        index = index -1;
+                        index = index-1;
                       }
                       /* After placing the complete header the index value is increased by 1 
                       which leads to not displaying the first one task in the completed task list
@@ -466,28 +466,34 @@ class TaskviewState extends State<Taskview> with WidgetsBindingObserver {
                                         taskdata(); // Refresh the task list after editing
                                       }
                                     } else if (value == 'delete') {
+                                      final removetask = filtertask[index]; // Store the delete tasks details if needed
+                                      tasks.removeWhere((task) => task.taskId == removetask.taskId); // Remove that task in the tasks list
+                                      filter(filterwork, searchword, categorycheck); // Call the filter function so we can update the UI
                                       try {
-                                        await _functions.deleteTask(filtertask[index].taskId); // Delete the task from the database
+                                        await _functions.deleteTask(taskId); // Delete the task from the database
+
                                       } catch (e) {
-                                          showLocalSnackbar(
-                                            context,
-                                            message: 'Error : Can\'t delete the task 🧐',
-                                            type: SnackbarType.warning,
-                                          );
-                                        }
+                                        if (!mounted) return;
+                                        taskdata();
+                                        showLocalSnackbar(
+                                          context,
+                                          message: 'Error : Can\'t delete the task 🧐',
+                                          type: SnackbarType.warning,
+                                        );
                                       }
-                                    },
-                                  ),
+                                    }
+                                  },
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                      );
+                    },
                   ),
-                ]
-              )
-            );
-          }
+                ),
+              ]
+            )
+          );
         }
+      }
