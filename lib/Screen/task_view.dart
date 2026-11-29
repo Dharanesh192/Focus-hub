@@ -468,7 +468,10 @@ class TaskviewState extends State<Taskview> with WidgetsBindingObserver {
                                     } else if (value == 'delete') {
                                       final removetask = filtertask[index]; // Store the delete tasks details if needed
                                       tasks.removeWhere((task) => task.taskId == removetask.taskId); // Remove that task in the tasks list
-                                      filter(filterwork, searchword, categorycheck); // Call the filter function so we can update the UI
+                                      Future.delayed(const Duration(milliseconds: 300), () { // Adding a 0.3 delay to the code
+                                        if (!mounted) return; // Check thee user is still in that page
+                                        filter(filterwork, searchword, categorycheck); // Call the filter function so we can update the UI
+                                      }); 
                                       try {
                                         await _functions.deleteTask(removetask.taskId); // Delete the task from the database
 
