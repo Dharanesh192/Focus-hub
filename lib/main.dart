@@ -215,11 +215,9 @@ class _Homepagestate extends State<Homepage> {
                     // Execute after the dialog closes.
                     if (!mounted) return;
                     await _taskview.currentState?.taskdata();
-                    } // use isloggedIn to determine whether to show the sign out dialog or the sign in dialog
-                  child: isLoggedIn
-                      ? (isLoggedIn &&
-                                _supabase.auth.currentUser?.userMetadata?['avatar_url'] !=
-                                    null // use isloggIn to set the icon or avatar
+                    }, // use isloggedIn to determine whether to show the sign out dialog or the sign in dialog
+                  child: isLoggedIn ? (isLoggedIn &&
+                                _supabase.auth.currentUser?.userMetadata?['avatar_url'] != null // use isloggIn to set the icon or avatar
                             ? CircleAvatar(backgroundImage: NetworkImage(_supabase.auth.currentUser!.userMetadata!['avatar_url']), radius: 18)
                             : Icon(Icons.account_circle, color: Color(0xFF00FF00), size: 30))
                       : Icon(Icons.login_rounded, color: Color(0xFF00FF00), size: 35),
