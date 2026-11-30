@@ -214,7 +214,8 @@ class _Homepagestate extends State<Homepage> {
                       );
                     // Execute after the dialog closes.
                     if (!mounted) return;
-                    await _taskview.currentState?.taskdata();
+                      setState(() {}); // To reload the whole UI
+                      await _taskview.currentState?.taskdata(); // To reload the task
                     }, // use isloggedIn to determine whether to show the sign out dialog or the sign in dialog
                   child: isLoggedIn ? (isLoggedIn &&
                                 _supabase.auth.currentUser?.userMetadata?['avatar_url'] != null // use isloggIn to set the icon or avatar
