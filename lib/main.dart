@@ -194,8 +194,8 @@ class _Homepagestate extends State<Homepage> {
               builder: (context) => Padding(
                 padding: EdgeInsets.only(right: 20),
                 child: GestureDetector(
-                    onTap: () => // use isloggedIn to determine whether to show the sign out dialog or the sign in dialog
-                      showDialog(
+                    onTap: () async {
+                      await showDialog(
                         context: context,
                         builder: (context) => ScaffoldMessenger(
                           child : Dialog(
@@ -211,7 +211,11 @@ class _Homepagestate extends State<Homepage> {
                             ),
                           ),
                         ),
-                      ),
+                      );
+                    // Execute after the dialog closes.
+                    if (!mounted) return;
+                    await _taskview.currentState?.taskdata();
+                    } // use isloggedIn to determine whether to show the sign out dialog or the sign in dialog
                   child: isLoggedIn
                       ? (isLoggedIn &&
                                 _supabase.auth.currentUser?.userMetadata?['avatar_url'] !=
