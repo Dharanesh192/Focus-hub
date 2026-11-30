@@ -233,7 +233,7 @@ Future<void> pullTasksFromSupabase() async {
         .from('focus_hub')
         .select()
         .eq('User_id', currentUser.id);
-
+    debugPrint('Remote tasks fetched: ${response.length}');
     final remoteTasks = response
         .map<TaskModel>((row) => TaskModel.fromSupabaseMap(row))
         .toList();
