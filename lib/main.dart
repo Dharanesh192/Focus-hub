@@ -91,7 +91,13 @@ class _Homepagestate extends State<Homepage> {
   void initState() {
     super.initState(); // This function will be start first at main.dart file call
     _authSubscription = _supabase.auth.onAuthStateChange.listen((data) async { // Get the authentication state details that cantains only (event and session) in JSON 
-    
+
+      debugPrint('AUTH EVENT: ${data.event}');
+      debugPrint('SESSION EXISTS: ${data.session != null}');
+      debugPrint('TASKVIEW READY: ${_taskview.currentState != null}');
+      debugPrint('NAVIGATOR READY: ${_navigatorKey.currentContext != null}');
+      debugPrint('OAUTH CODE PRESENT: ${Uri.base.queryParameters.containsKey("code")}');
+      
       if(data.event == AuthChangeEvent.initialSession){
         if(data.session == null){  return; }
         if(!mounted) return;
