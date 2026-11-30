@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:to_do_list/repository/task_repository.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart'; // ← add at top of widget.dart
+import 'package:to_do_list/repository/task_repository.dart';
 
 enum SnackbarType { success, warning, info, error}
 
@@ -125,6 +126,7 @@ class Logscreen extends StatefulWidget {
 
 class _LogscreenState extends State<Logscreen> {
   final _supabase = Supabase.instance.client;
+  final _repository = TaskRepository();
   bool _isLoading = false;
   bool is_guest = false;
 
