@@ -90,22 +90,15 @@ class _Homepagestate extends State<Homepage> {
   @override
   void initState() {
     super.initState(); // This function will be start first at main.dart file call
-    _authSubscription = _supabase.auth.onAuthStateChange.listen((data) async { // Get the authentication state details that cantains only (event and session) in JSON 
-
-      debugPrint('AUTH EVENT: ${data.event}');
-      debugPrint('SESSION EXISTS: ${data.session != null}');
-      debugPrint('TASKVIEW READY: ${_taskview.currentState != null}');
-      debugPrint('NAVIGATOR READY: ${_navigatorKey.currentContext != null}');
-      debugPrint('OAUTH CODE PRESENT: ${Uri.base.queryParameters.containsKey("code")}');
+    _authSubscription = _supabase.auth.onAuthStateChange.listen((data) async { // Get the authentication state details that cantains only (event and session) in JSON
       
       if(data.event == AuthChangeEvent.initialSession){
-        if(data.session == null){  return; }
+        if(data.session == null) return; 
         if(!mounted) return;
+        await _repository.pullTasksFromSupabase();
         await _taskview.currentState?.taskdata();
         await _repository.Deleteoffline();
-        await _repository.pullTasksFromSupabase();
         await _repository.syncPendingTasks();
-        await _taskview.currentState?.taskdata();
         _taskview.currentState?.listenRealtime();
         return;
       }
@@ -139,7 +132,7 @@ class _Homepagestate extends State<Homepage> {
               load = false;
             }
             
-            return;
+            return; // exit / remaining statement from below 
           }
 
           await showDialog( // This will show when they is a guest task
@@ -155,14 +148,6 @@ class _Homepagestate extends State<Homepage> {
             ),),
           );
           await _taskview.currentState?.taskdata(); // refresh tasks after sync
-        });
-      }
-
-      if (data.event == AuthChangeEvent.signedOut) { // Trigger when the user logout
-        Future.delayed(Duration(milliseconds: 500), () {
-          if (!mounted) return;
-          setState(() {}); // this was already immediate, should be fine
-          _taskview.currentState?.taskdata();
         });
       }
     });
