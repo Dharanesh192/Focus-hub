@@ -4,7 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:to_do_list/repository/task_repository.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart'; // ← add at top of widget.dart
-import 'package:to_do_list/repository/task_repository.dart';
+import 'package:to_do_list/Screen/task_view.dart';
 
 enum SnackbarType { success, warning, info, error}
 
@@ -114,6 +114,7 @@ class Logscreen extends StatefulWidget {
 
   final String textword;
   final bool method;
+  final _refresh = GlobalKey<TaskviewState>(); // To access the fnctions from the task_view.dart file
 
   const Logscreen({
     required this.textword,
@@ -154,13 +155,14 @@ class _LogscreenState extends State<Logscreen> {
     try {
       await TaskRepository().deleteusertask();
       await _supabase.auth.signOut();
+      _refresh.currentState?.taskdata();
       setState(() {});
       if (mounted) Navigator.pop(context);
     } 
     catch (e) {
         showLocalSnackbar(
           context,
-          message: 'Logout failed. I itself don\'t know why 🤔',
+          message: 'It seem like you deleted cache data \n Just and rewrite the tab 👍',
           type: SnackbarType.error,
         );
       debugPrint("Error in logout : $e");
@@ -177,7 +179,8 @@ class _LogscreenState extends State<Logscreen> {
       await TaskRepository().pullTasksFromSupabase();
       await TaskRepository().syncPendingTasks();
       await TaskRepository().deleteusertask();
-      await _supabase.auth.signOut();   
+      await _supabase.auth.signOut();
+      _refresh.currentState?.taskdata();
 
       Navigator.pop(context);
     }
