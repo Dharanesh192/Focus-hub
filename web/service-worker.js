@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'focus-hub-3';
+const CACHE_NAME = 'focus-hub';
 // Changed the theme colors
 const MAX_RETRIES = 3;
 const FETCH_TIMEOUT_MS = 10000;
