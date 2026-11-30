@@ -126,7 +126,7 @@ class Logscreen extends StatefulWidget {
 class _LogscreenState extends State<Logscreen> {
   final _supabase = Supabase.instance.client;
   bool _isLoading = false;
-  bool guest = true;
+  bool is_guest = false;
 
   Future<void> googleSignIn() async {
     setState(() => _isLoading = true);
@@ -171,6 +171,7 @@ class _LogscreenState extends State<Logscreen> {
   Future<void> syncsignoutprocess() async {
     setState(() => _isLoading = true);
     try {
+      await _repository.Deleteoffline();
       await TaskRepository().pullTasksFromSupabase();
       await TaskRepository().syncPendingTasks();
       await TaskRepository().deleteusertask();
@@ -191,14 +192,14 @@ class _LogscreenState extends State<Logscreen> {
     }
   }
 
-  Future<void> syncdisplaybutton() async{
+  Future<void> guestbutton() async{
     final result =  await TaskRepository().guesttask();
-    setState(() => guest = result); 
+    setState(() => is_guest = result); 
   }
 
   @override
   void initState(){
-    syncdisplaybutton();
+    guestbutton();
     super.initState();
   } 
 
@@ -222,7 +223,7 @@ class _LogscreenState extends State<Logscreen> {
             ),
             const SizedBox(height: 10),
             
-            Text( widget.method ? "Backup your task efficiently" : widget.method == false && guest ? "Wait Sync the task's if you don't \n\nThen we will \"Meet again Bye\"" : "Then we will Meet again Bye",
+            Text( widget.method ? "Backup your task efficiently" : widget.method == false  && is_guest ? "Wait Sync the task's if you don't \n\nThen we will \"Meet again Bye\"" : "Waiting for your return 🙂",
                 style: TextStyle(
                   fontSize: 16,
                   color: Colors.white54,
@@ -235,7 +236,7 @@ class _LogscreenState extends State<Logscreen> {
                 : Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    if (widget.method == false && guest)
+                    if (widget.method == false && is_guest)
                         ElevatedButton.icon(
                           onPressed: syncsignoutprocess,
                           icon: Icon(Icons.sync_rounded, color: Colors.black),
