@@ -248,6 +248,7 @@ class TaskviewState extends State<Taskview> with WidgetsBindingObserver {
   void initState() { // This is used call the mentioned functions when the app is started or resumed from background
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    taskdata();
     _midnighttimer(); // Start the midnight timer
     _setupVisibilityListener();
     currentDate = DateTime.now(); // Initialize currentDate with the current date
